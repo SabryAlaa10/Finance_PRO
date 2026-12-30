@@ -2,9 +2,12 @@
 Quick database initialization script
 """
 import os
-os.environ['DATABASE_URL'] = "postgresql://neondb_owner:npg_7zCUmphky2uG@ep-odd-salad-agm5mb2r-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require"
+import sys
 
 from sqlalchemy import create_engine, text
+
+if not os.environ.get('DATABASE_URL'):
+    sys.exit("❌ Set the DATABASE_URL environment variable first.")
 
 # Create engine
 engine = create_engine(os.environ['DATABASE_URL'])
@@ -52,25 +55,18 @@ try:
         """))
         print("✅ Index created")
         
-        # Insert default user
-        print("\n4. Creating default user...")
-        result = conn.execute(text("SELECT id FROM users WHERE username = 'saleh'"))
-        if result.fetchone() is None:
-            conn.execute(text("""
-                INSERT INTO users (username, password) 
-                VALUES ('saleh', 'saleh109')
-            """))
-            print("✅ Default user created (saleh / saleh109)")
-        else:
-            print("✅ Default user already exists")
+        # Transactions reference user_id 1. This row only owns them: "!" is not a
+        # valid hash, so nobody can sign in with it.
+        conn.execute(text("""
+            INSERT INTO users (username, password) VALUES ('owner', '!')
+            ON CONFLICT (username) DO NOTHING
+        """))
         
         conn.commit()
         print("\n" + "=" * 60)
         print("✅ Database initialized successfully!")
         print("=" * 60)
-        print("\nYou can now login with:")
-        print("  Username: saleh")
-        print("  Password: saleh109")
-        
+        print("\nSet auth.username / auth.password in Streamlit secrets to log in.")
+
 except Exception as e:
     print(f"\n❌ Error: {e}")

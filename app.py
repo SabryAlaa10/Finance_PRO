@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 # Import Logic
+from logic.auth import check_login, credentials_configured
 from logic.data_loader import load_data, check_database
 from ui.styles import APP_STYLE
 
@@ -234,16 +235,18 @@ def login_page():
         st.markdown('</div>', unsafe_allow_html=True)
         
         st.markdown('<div class="login-button">', unsafe_allow_html=True)
-        # Simple login - just hardcoded credentials
         if st.button("🚀 Login", type="primary", use_container_width=True):
-            if username == "saleh" and password == "saleh109":
+            if check_login(username, password):
                 st.session_state['logged_in'] = True
                 st.session_state['username'] = username
                 st.session_state['user_id'] = 1
                 st.balloons()
                 st.rerun()
             else:
-                st.error("❌ Invalid username or password")
+                if credentials_configured():
+                    st.error("❌ Invalid username or password")
+                else:
+                    st.error("⚙️ Login is not configured. Set auth.username and auth.password in Streamlit secrets.")
         st.markdown('</div>', unsafe_allow_html=True)
         
         st.markdown("""
@@ -274,7 +277,7 @@ def main():
     if not check_database():
         st.sidebar.error("❌ Database: NOT CONNECTED")
         st.sidebar.warning("⚠️ Configure Neon database in Secrets")
-        st.sidebar.stop()
+        st.stop()
     
     st.sidebar.success("✅ Database: Connected")
     st.sidebar.caption(f"👤 User ID: {user_id}")

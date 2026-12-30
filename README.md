@@ -12,10 +12,6 @@ A comprehensive personal finance management application built with Streamlit.
 - **🏦 Wallets & Banks**: Multi-wallet management
 - **📄 PDF Reports**: Generate weekly and monthly financial reports
 
-## 🚀 Live Demo
-
-[Finance PRO on Streamlit Cloud](https://your-app-url.streamlit.app)
-
 ## 💻 Local Installation
 
 1. Clone the repository:
@@ -34,9 +30,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-4. Login credentials:
-   - Username: `saleh`
-   - Password: `saleh109`
+4. Set your login. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in
+   `auth.username`, `auth.password` and `database.url`. The app has no default password.
 
 ## 📁 Project Structure
 

@@ -55,8 +55,7 @@ https://sabryalaa10-finance-pro.streamlit.app
 
 ## 🔐 بيانات تسجيل الدخول
 
-- **Username**: `saleh`
-- **Password**: `saleh109`
+- اسم المستخدم وكلمة السر من ملف `.streamlit/secrets.toml` (قسم `[auth]`)، ومفيش قيمة افتراضية
 
 ## 📝 ملاحظات مهمة
 

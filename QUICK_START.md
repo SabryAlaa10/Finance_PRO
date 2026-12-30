@@ -74,8 +74,7 @@ Finance_PRO/
 ## 🔐 بيانات الدخول
 
 ```
-Username: saleh
-Password: saleh109
+auth.username / auth.password  -> .streamlit/secrets.toml
 ```
 
 ## 📊 الميزات المتوفرة

@@ -140,7 +140,7 @@ created_at  TIMESTAMP
 
 ### ⚠️ ملاحظات:
 - **لا ترفع** ملف `secrets.toml` على GitHub
-- **غير** كلمة السر الافتراضية (saleh109)
+- حدد اسم المستخدم وكلمة السر من ملف `.streamlit/secrets.toml` (قسم `[auth]`)
 - استخدم **Environment Variables** في Production
 
 ---
